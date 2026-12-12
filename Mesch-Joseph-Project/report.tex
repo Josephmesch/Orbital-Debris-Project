@@ -1,0 +1,282 @@
+% ENR 304 Final Project Report Template: Orbital Debris
+
+\documentclass[fleqn,10pt]{project}
+\setlength{\columnsep}{0.55cm}
+\setlength{\fboxrule}{0.75pt}
+\definecolor{color1}{RGB}{0,0,90}
+\definecolor{color2}{RGB}{0,20,20}
+\usepackage{tcolorbox,listings}
+\tcbuselibrary{breakable}
+\lstset{tabsize=1,
+        breaklines=true,
+        showstringspaces=false,
+        literate={\ \ }{{\ }}1,
+        basicstyle=\footnotesize\ttfamily}
+\setlist[enumerate]{itemsep=0mm}
+\setlist[itemize]{itemsep=0mm}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks,colorlinks,breaklinks=true,urlcolor=color2,citecolor=color1,linkcolor=color1,bookmarksopen=false,pdftitle={Orbital Debris Population Modeling and Mitigation Analysis},pdfauthor={Your Name}}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]}
+\makeatother
+
+\newenvironment{guide}{\par}{\par\medskip}
+
+\JournalInfo{
+\includegraphics[width=2.5cm]{Figures/engineering-logo}
+\Archive{}
+}
+
+
+\PaperTitle{Orbital Debris Population Modeling and Mitigation Analysis}
+
+\Authors{Firstname Lastname\textsuperscript{1}*}
+\affiliation{\textsuperscript{1}\textit{School of Engineering,
+  University of Mary, Bismarck, North Dakota}}
+\affiliation{*yourname@umary.edu}
+
+\Keywords{}
+\newcommand{\keywordname}{Keywords}
+
+\Abstract{
+The problem, approach, findings, and recommendation as one paragraph. You are explaining the whole report here so that someone who is interested can understand what it's about and decide if it's what they're looking for.
+}
+
+\begin{document}
+
+\flushbottom
+\maketitle
+\tableofcontents
+\thispagestyle{empty}
+
+\begin{guide}
+Report requirements (delete this list):
+\begin{itemize}
+\item{This will be a professional report as though it's for a client of your engineering company. Do not write answers like a normal homework problem where you expect that the person reading it already knows what the problem is and how it works.}
+\item{Each section has bullet points saying roughly what should go in that section. Remove the bullet points and replace them with paragraphs.}
+\item{Your code should be placed in the {\tt Code} directory, data in
+{\tt Data}, figures in {\tt Figures}, and so on.}
+\item{Long programs: if a program is very long and would fill most of a page, place the full program in the appendix at the end and paste a short snippet where you talk about it. For example, if you want to explain your Euler loop, you may place just the part of the code that does the steps there and the full version in the appendix (you should say to refer to the appendix so people know the whole program is available). See Section \ref{sec:snippet} for an example.}
+\item{All your figures should have a caption, axes labeled, title, and reference in your writing. Generate your Gnuplots with term png so you can put them directly into the report. Don't screenshot a window (does not look professional). }
+\item{If you use a number from one of the papers or the ESA report, you need to cite where that number comes from. For example, when you use A = 100 in the simulation you need to cite the Farinella and Cordelli paper. Or when you use the 2026 ESA numbers, cite the ESA report. }
+\end{itemize}
+\end{guide}
+
+\section{Introduction}
+
+\begin{guide}
+\begin{itemize}
+\item{Explain the orbital debris problem and the risk of a
+collisional cascade \cite{kessler}. Make it clear that collisions produce more debris, which in turn makes collisions more likely. }
+\item{Explain why space debris could be a problem.}
+\item{Provide an overview of the rest of the report. State what you are going to do briefly so the reader knows what to expect.}
+\end{itemize}
+\end{guide}
+
+\section{Background}
+
+\begin{guide}
+\begin{itemize}
+\item{History: Read the papers and watch the videos. Explain some of the past work that has been done on this problem, how the existing space junk got there, mention any notable events. }
+\item{Talk about the space environment today, from the ESA 2026
+report \cite{esa2026} (Table \ref{tab:data}). Explain briefly what the current conditions are, and how they have changed over time. Don't jump to the conclusion yet. }
+\end{itemize}
+\end{guide}
+
+\begin{table}[h]
+\centering
+\caption{Data used in this study. Show where you are getting your data from, and what data you're using. This should mention the main paper and ESA report at minimum. }
+\label{tab:data}
+\begin{tabular}{ll}
+\toprule
+Value & Source\\
+\midrule
+2026 Satellite and Debris Quantity & ESA \\
+blah & blah\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mathematical Model}
+\label{sec:model}
+
+The model used in this study was developed by Farinella and
+Cordelli \cite{farinella}:
+\begin{align}
+\label{eq:N}
+\frac{dN}{dt} &= A - x n N \\
+\label{eq:n}
+\frac{dn}{dt} &= \beta A + \alpha x n N
+\end{align}
+
+\begin{guide}
+\begin{itemize}
+\item{Definitions of $N$ and $n$. Explain what counts as an N and what counts as an n.}
+\item{Physical meaning of each term. In other words, the reader should be able to understand what A, x, n, N, $\beta$, and $\alpha$ are.}
+\item{Parameter values from the paper (Table \ref{tab:params}). What are they using for A, x, etc.}
+\item{Derive the condition for the peak in the number of satellites. Hint: at the top of a peak the curve is flat, so $dN/dt = 0$. Set equation (\ref{eq:N}) to zero and solve for the product $nN$. Explain what this means physically.}
+\item{Assumptions and limitations of the model. Is the model completely realistic? Note the ways it simplifies things and what it doesn't account for. }
+\end{itemize}
+\end{guide}
+
+\begin{table}[h]
+\centering
+\caption{Standard model parameters \cite{farinella}.}
+\label{tab:params}
+\begin{tabular}{clcc}
+\toprule
+Symbol & Meaning & Value & Units\\
+\midrule
+$N(0)$ & & & \\
+$n(0)$ & & & \\
+$A$ & & & \\
+$x$ & & & \\
+$\alpha$ & & & \\
+$\beta$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+
+\begin{guide}
+\begin{itemize}
+\item{The Euler update equations. Explain how Euler's method works, and how the equations turn into something we can simulate in C code.}
+\item{Derive the update equations. Hint: start from the definition of the derivative,
+\[ \frac{dN}{dt} = \lim_{\Delta t \to 0} \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
+For a small but finite $\Delta t$ the equals sign becomes approximately equal:
+\[ \frac{dN}{dt} \approx \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
+Replace $dN/dt$ with equation (\ref{eq:N}) and solve for $N(t+\Delta t)$:
+\[ N(t+\Delta t) = \ \ldots \]
+Do the same for $n$, and show how the equations from the paper are translated into this form, and then into C code.}
+\item{Program inputs, outputs, and time step. In other words, what settings does your program have, what did you set them to, and what comes out when you run it. }
+\item{Verification: the paper's Figure 2. Prove that your simulation works by reproducing the 500 year simulation from the 1991 paper \cite{farinella}.
+}
+\end{itemize}
+\end{guide}
+
+% Notice that LaTeX is getting the code from your file. This is how you should insert entire programs.
+\begin{tcolorbox}[breakable, title=\textbf{hello.c}]
+\lstinputlisting[language=C]{Code/hello.c}
+\end{tcolorbox}
+
+\begin{guide}
+Simulation program (replace {\tt hello.c}).
+\end{guide}
+
+\section{Results}
+
+\subsection{Reproducing the 1991 Results}
+
+\begin{guide}
+Reproduction of the paper's Figure 2 and verification results. Show your plots and that they match your source paper. Check that the satellite peak in your simulation happens where your peak condition from Section \ref{sec:model} says it should.
+\end{guide}
+
+\subsection{Testing the 1991 Prediction}
+
+\begin{guide}
+\begin{itemize}
+\item{Model (1991 to 2026) vs.\ ESA 2026 data, in a table
+and a graph. In other words, run the simulation for 35 years starting with the 1991 numbers and compare it to the real 2026 numbers. }
+\item{Which ESA numbers correspond to $N$ and $n$, and why.}
+\item{Discuss whether the simulation is in agreement or disagreement with the prediction and the reasons.}
+\end{itemize}
+\end{guide}
+
+\subsection{Forecast from 2026}
+
+\begin{guide}
+\begin{itemize}
+\item{2026 values of $N(0)$, $n(0)$, $A$, with justification.}
+\item{Run a 500 year forecast based on the real 2026 numbers.}
+\end{itemize}
+\end{guide}
+
+\subsection{Example (delete)}
+If you have a small part of a large program you want to talk about, put that small part next to the explanation and the full program in the appendix.
+
+\LaTeX\ even has a way to grab a range of lines from a file so you don't need to copy and paste! Check it out:
+\label{sec:snippet}
+
+Here's a program:
+
+\begin{tcolorbox}[title=\textbf{square.c (lines 9--12)}]
+\lstinputlisting[language=C,firstline=9,lastline=12]{Code/square.c}
+\end{tcolorbox}
+
+The full program is in Appendix \ref{app:code}, and the
+plot is Figure \ref{fig:square}.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{Figures/square}
+\caption{Example plot of {\tt Data/square.dat}.}
+\label{fig:square}
+\end{figure}
+
+\section{Proposed Solutions}
+
+\begin{guide}
+\begin{itemize}
+\item{Brainstorm some ideas for reducing debris. This could be anything, as long as it's realistic.}
+\item{Invent a way to model your ideas. This could be an adjustment to one of the constants, or even adding a new term to account for a new thing you want to introduce. Explain how each idea was modeled (parameter changes, new terms,
+new variables).}
+\item{Which if any of your ideas are better than doing nothing? And which one do you consider to be the best idea? Why?}
+\item{Expand on your best idea. This one will become your recommendation.}
+\end{itemize}
+\end{guide}
+
+\section{Global, Cultural, and Social Impact}
+
+\begin{guide}
+\begin{itemize}
+\item{Who depends on orbital infrastructure? If the space debris does become bad enough that it damages or destroys this infrastructure, what happens? Many people count on GPS, satellite internet, and weather satellites. Space stations could also be in danger. }
+\item{Fairness to all countries and prospects for
+international agreement. If one country makes a mess, who's responsible to clean it up? Who owns space? Are there any international agreements about use of space?}
+\item{Risk from debris falling to the ground. There is a small chance of debris not entirely burning up upon reentry.}
+\end{itemize}
+\end{guide}
+
+\section{Economic Analysis}
+
+\begin{guide}
+Cost of the recommended solution vs.\ cost of doing nothing. 
+How much does a satellite cost to build and launch? What does your solution cost? Will it be cheaper to just do nothing and accept the increased odds of collisions?
+\end{guide}
+
+\section{Recommendation}
+
+\begin{guide}
+What the client should do, why, and how confident you are.
+Explain in detail how your idea works, show why it will work, why it is the best solution over other ideas, what are the downsides, how difficult it is to do, what it will cost, how long it will take, does it require other countries to agree to the plan, etc.
+\end{guide}
+
+\section{Conclusion}
+
+\begin{guide}
+Summary of findings, model limitations, future work.
+Someone should be able to skip to this section without reading the rest of the report and understand what your results are, what it does and doesn't take into account, and what to do next. 
+\end{guide}
+
+\phantomsection
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\onecolumn
+\appendix
+\titleformat{\section}
+  {\color{color1}\large\sffamily\bfseries}{}{0em}
+  {\colorbox{color2!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering Appendix \thesection. #1}}}[]
+\section{Program Listings}
+\label{app:code}
+
+\begin{guide}
+Full listings of long programs.
+\end{guide}
+
+\begin{tcolorbox}[breakable, title=\textbf{Code/square.c}]
+\lstinputlisting[language=C]{Code/square.c}
+\end{tcolorbox}
+
+\end{document}
