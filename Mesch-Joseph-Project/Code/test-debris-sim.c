@@ -8,7 +8,7 @@
 
 int main(void)
 {
-	// simulation numbers taken from Farinella and Cordelli's paper p.369-370: items i. thru vi.
+	// simulation numbers are to be changed to test mitigations
 	double A = 100.0;								// insertion rate of spacecraft into orbit
 	double x = 3.0e-10;							// collision rate
 	double alpha = 1.0e4;						// mass distrubution
