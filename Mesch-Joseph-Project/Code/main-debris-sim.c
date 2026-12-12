@@ -19,7 +19,7 @@ int main(void)
 	double tmax = 500.0;						// max run time in years
 	double t;												// basic variable for time
 
-	for (t = 0.0; t, = tmax; t += dt)
+	for (t = 0.0; t <= tmax; t += dt)
 	{
 		printf("%.2f\t%0.6e\t%0.6e\n", t, N, n);
 
