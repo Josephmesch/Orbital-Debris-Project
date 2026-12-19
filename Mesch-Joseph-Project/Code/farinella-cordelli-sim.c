@@ -16,7 +16,7 @@ int main(void)
 	double N = 2.0e3;								// Large objects
 	double n = 5.0e4;								// small fragments
 	double dt = 0.1;								// time step
-	double years = 500.0;						// max run time in years
+	double years = 35.0;						// max run time in years
 	double t;												// basic variable for time
 
 	for (t = 0.0; t <= years; t += dt)
