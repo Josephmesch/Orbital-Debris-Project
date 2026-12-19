@@ -32,16 +32,16 @@
 
 \PaperTitle{Orbital Debris Population Modeling and Mitigation Analysis}
 
-\Authors{Firstname Lastname\textsuperscript{1}*}
+\Authors{Joseph mesch\textsuperscript{1}*}
 \affiliation{\textsuperscript{1}\textit{School of Engineering,
   University of Mary, Bismarck, North Dakota}}
-\affiliation{*yourname@umary.edu}
+\affiliation{*jfmesch1@umary.edu}
 
 \Keywords{}
 \newcommand{\keywordname}{Keywords}
 
 \Abstract{
-The problem, approach, findings, and recommendation as one paragraph. You are explaining the whole report here so that someone who is interested can understand what it's about and decide if it's what they're looking for.
+Presented here is a background and analysis of the past, current and projected orbital debris population. Using the mathematical model of non-linear first order differentials, developed by Farinella and Cordelli in their 1991 paper on orbiting fragments, simulations where made in the C programing language \cite{farinella}. After the models where simulated and enough data collected, that data was then plotted, and compared against simulations using the most up-to date numbers from ESA \cite{esa2026}. Based off these observations, a variety of solutions, impacts, and recommendations are made. Concluding, that drastic measures are necessary to stop space debris from becoming a serious problem to our economy, health, and the planet we call Home.
 }
 
 \begin{document}
@@ -51,51 +51,36 @@ The problem, approach, findings, and recommendation as one paragraph. You are ex
 \tableofcontents
 \thispagestyle{empty}
 
-\begin{guide}
-Report requirements (delete this list):
-\begin{itemize}
-\item{This will be a professional report as though it's for a client of your engineering company. Do not write answers like a normal homework problem where you expect that the person reading it already knows what the problem is and how it works.}
-\item{Each section has bullet points saying roughly what should go in that section. Remove the bullet points and replace them with paragraphs.}
-\item{Your code should be placed in the {\tt Code} directory, data in
-{\tt Data}, figures in {\tt Figures}, and so on.}
-\item{Long programs: if a program is very long and would fill most of a page, place the full program in the appendix at the end and paste a short snippet where you talk about it. For example, if you want to explain your Euler loop, you may place just the part of the code that does the steps there and the full version in the appendix (you should say to refer to the appendix so people know the whole program is available). See Section \ref{sec:snippet} for an example.}
-\item{All your figures should have a caption, axes labeled, title, and reference in your writing. Generate your Gnuplots with term png so you can put them directly into the report. Don't screenshot a window (does not look professional). }
-\item{If you use a number from one of the papers or the ESA report, you need to cite where that number comes from. For example, when you use A = 100 in the simulation you need to cite the Farinella and Cordelli paper. Or when you use the 2026 ESA numbers, cite the ESA report. }
-\end{itemize}
-\end{guide}
-
 \section{Introduction}
 
-\begin{guide}
-\begin{itemize}
-\item{Explain the orbital debris problem and the risk of a
-collisional cascade \cite{kessler}. Make it clear that collisions produce more debris, which in turn makes collisions more likely. }
-\item{Explain why space debris could be a problem.}
-\item{Provide an overview of the rest of the report. State what you are going to do briefly so the reader knows what to expect.}
-\end{itemize}
-\end{guide}
+Space has been devoid of man made objects and junk for most of human history. That all changed on Oct. 4th, 1957 when Sputnik 1 was launched into orbit and became the first object in space, made by humans on earth. Fast forward nearly seventy years later, as of February 1st, 2026, that number of objects has increased astronomically to roughly 42,000 tracked objects including 11,300 active satellites; according to the ESA \cite{esa2026}. If the number of objects/satellites keeps going up, then it could get so crowded that space would become inaccessible to us humans.
+
+Not many years after Sputnik 1 was launched, this problem of space debris was recognized. In 1978 two NASA scientist, Donald Kessler and Burton Cour-Palais, published a paper on artificial satellite debris collisions \cite{kessler}. In this paper a scenario, known as the Kessler Syndrome, was formulated. This scenario was a prediction which was, that as the density of space objects rise, collisions will happen between objects, which in turn produces more objects, which cause more collisions, and so forth. It is essentially a chain reaction scenario, which can grow at an exponential rate.
+
+Why would space debris pose a problem though? Think of everything we rely on in the modern world, it would probably be impacted. No access to space would mean no internet satellites, no GPS, no scientific exploration, and many other impacts. More space debris would mean more junk entering the atmosphere, uncontrolled debris could be as serious a asteroids, posing safety risks. It could go as far as ruining earths ozone and magnetic field, which could led to destruction of life on earth. That is quite unlikely, but it is always possible and we should not take this planet for granted.  
+
+Later in 1991, Paolo Farinella and Alessandro Cordelli published a paper in which they modeled the population of small and large debris in orbit around earth. Here a verification of this model will be run, and the projected numbers for 2026 will be compared to current data. To see how accurate their model is. These results will then be connected to various impacts on our planet, which will induce solutions to these impacts and the overall debris problem.
 
 \section{Background}
 
-\begin{guide}
-\begin{itemize}
-\item{History: Read the papers and watch the videos. Explain some of the past work that has been done on this problem, how the existing space junk got there, mention any notable events. }
-\item{Talk about the space environment today, from the ESA 2026
-report \cite{esa2026} (Table \ref{tab:data}). Explain briefly what the current conditions are, and how they have changed over time. Don't jump to the conclusion yet. }
-\end{itemize}
-\end{guide}
+After the Soviets launched Sputnik 1 in 1957, the rate at which objects got launched into space has been steady climbing ever since. All the American Gemini, Saturn, Atlas, Delta, and Titan rockets of the early space age were left to float around in space until their orbits decayed and burned up when reentering the atmosphere. Thats not even considering the thousands of Soviet/Russian Soyuz rockets. 
+
+After factoring in the tens of thousands of rockets of the modern space race, such as the Falcon 9, Long March, Electron, and Chandrayaan, it is easy to see how the amount of space debris is growing rapidly. 
+
+Many of these objects and random debris burn up in the atmosphere every year, which helps to keep the debris under control. Many companies/governments such as SpaceX reserve enough fuel to de-orbit their rockets and satellites, so that they don't contribute to the debris field in orbit around earth \cite{starlink}.
 
 \begin{table}[h]
 \centering
-\caption{Data used in this study. Show where you are getting your data from, and what data you're using. This should mention the main paper and ESA report at minimum. }
+\caption{Space Objects \cite{farinella} \cite{esa2026}}
 \label{tab:data}
-\begin{tabular}{ll}
-\toprule
-Value & Source\\
-\midrule
-2026 Satellite and Debris Quantity & ESA \\
-blah & blah\\
-\bottomrule
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+Satellites & Debris & Total & Year & Source \\
+\hline
+ 350 & 6650 & 7000 & 1991 & Farinella \\
+\hline
+ 11,300 & 30,700 & 42,000 & 2026 & ESA \\
+\hline
 \end{tabular}
 \end{table}
 
@@ -125,16 +110,16 @@ Cordelli \cite{farinella}:
 \centering
 \caption{Standard model parameters \cite{farinella}.}
 \label{tab:params}
-\begin{tabular}{clcc}
-\toprule
-Symbol & Meaning & Value & Units\\
+\begin{tabular}{clc}
+\toprules
+Symbol & Meaning & Value \\
 \midrule
-$N(0)$ & & & \\
-$n(0)$ & & & \\
-$A$ & & & \\
-$x$ & & & \\
-$\alpha$ & & & \\
-$\beta$ & & & \\
+$N(0)$ & Large Objects & $2.0 \times 10^{3}$ \\
+$n(0)$ & small fragments & $5.0 \times 10^{4}$ \\
+$A$ & object insertion rate & 100.0 \\
+$x$ & collision rate & 3.0 \times 10^{-10}$ \\
+$\alpha$ & mass distribution & 1.0 \times 10^{4}$ \\
+$\beta$ & collision per year & 70.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -159,7 +144,7 @@ Do the same for $n$, and show how the equations from the paper are translated in
 
 % Notice that LaTeX is getting the code from your file. This is how you should insert entire programs.
 \begin{tcolorbox}[breakable, title=\textbf{hello.c}]
-\lstinputlisting[language=C]{Code/hello.c}
+\lstinputlisting[language=C]{Code/farinella-cordelli-sim.c}
 \end{tcolorbox}
 
 \begin{guide}
@@ -203,14 +188,14 @@ If you have a small part of a large program you want to talk about, put that sma
 Here's a program:
 
 \begin{tcolorbox}[title=\textbf{square.c (lines 9--12)}]
-\lstinputlisting[language=C,firstline=9,lastline=12]{Code/square.c}
+\lstinputlisting[language=C,firstline=9,lastline=12]{Code/esa-sim.c}
 \end{tcolorbox}
 
 The full program is in Appendix \ref{app:code}, and the
 plot is Figure \ref{fig:square}.
 
 \begin{figure}[h]\centering
-\includegraphics[width=0.95\linewidth]{Figures/square}
+\includegraphics[width=0.95\linewidth]{Figures/esa-sim.png}
 \caption{Example plot of {\tt Data/square.dat}.}
 \label{fig:square}
 \end{figure}
@@ -276,7 +261,7 @@ Full listings of long programs.
 \end{guide}
 
 \begin{tcolorbox}[breakable, title=\textbf{Code/square.c}]
-\lstinputlisting[language=C]{Code/square.c}
+\lstinputlisting[language=C]{Code/farinella-cordelli-sim.c}
 \end{tcolorbox}
 
 \end{document}

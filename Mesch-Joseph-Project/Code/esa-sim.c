@@ -16,10 +16,10 @@ int main(void)
 	double N = 11300.0;								// Large objects
 	double n = 1.5e6;									// small fragments
 	double dt = 0.1;									// time step
-	double tmax = 500.0;							// max run time in years
+	double years = 500.0;							// max run time in years
 	double t;													// basic variable for time
 
-	for (t = 0.0; t <= tmax; t += dt)
+	for (t = 0.0; t <= years; t += dt)
 	{
 		printf("%.2f\t%0.6e\t%0.6e\n", t, N, n);
 
@@ -30,10 +30,6 @@ int main(void)
 		// differentials
 		N += dt * dN;
 		n += dt * dn;
-
-		// mitigations for negative numbers
-		if (N < 0.0) N = 0.0;
-		if (n < 0.0) n = 0.0;
 	}
 	
 	return 0;
