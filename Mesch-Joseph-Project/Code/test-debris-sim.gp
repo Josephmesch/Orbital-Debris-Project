@@ -8,4 +8,4 @@ set ylabel "Number of Satilites"
 
 set key top left 
 
-plot "~/Orbital-Debris-Project/Mesch-Joseph-Project/Data/mitigation.dat" using 1:2 with lines linewidth 2 title "debris impact rate"
+plot "~/Orbital-Debris-Project/Mesch-Joseph-Project/Data/test-debris-sim.dat" using 1:2 with lines linewidth 2 title "debris impact rate"

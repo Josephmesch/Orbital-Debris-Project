@@ -8,16 +8,15 @@
 
 int main(void)
 {
-	// simulation numbers taken from Farinella and Cordelli's paper p.369-370: items i. thru vi.
-	double A = 100.0;								// insertion rate of spacecraft into orbit
-	double x = 3.0e-10;							// collision rate
-	double alpha = 1.0e4;						// mass distrubution
-	double beta = 70.0;							// number of unintentional collisions per year
-	double N = 2.0e3;								// Large objects
-	double n = 5.0e4;								// small fragments
-	double dt = 0.1;								// time step
-	double years = 35.0;						// max run time in years
-	double t;												// basic variable for time
+	double A = 100.0;
+	double x = 3.0e-10;
+	double alpha = 1.0e4;
+	double beta = 70.0;
+	double N = 2.0e3;
+	double n = 5.0e4;
+	double dt = 0.1;
+	double years = 35.0;
+	double t;
 
 	for (t = 0.0; t <= years; t += dt)
 	{
