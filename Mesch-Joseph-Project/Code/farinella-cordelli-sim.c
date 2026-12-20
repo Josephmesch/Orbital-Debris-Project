@@ -16,7 +16,7 @@ int main(void)
 	double n = 5.0e4;
 	double dt = 0.1;
 	double years = 35.0;
-	double t;
+	double t = 0.0;
 
 	for (t = 0.0; t <= years; t += dt)
 	{
