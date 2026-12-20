@@ -87,8 +87,8 @@ Satellites & Debris & Total & Year & Source \\
 \section{Mathematical Model}
 \label{sec:model}
 
-The model used in this study was developed by Farinella and
-Cordelli \cite{farinella}:
+The model used in this analysis was first developed my Farinella and Cordelli in their 1991 paper \cite{farinella}. They used non-linear first order differential equations to model the change in space debris over time as seen in equations \ref{eq:N} and \ref{eq:n}.
+
 \begin{align}
 \label{eq:N}
 \frac{dN}{dt} &= A - x n N \\
@@ -96,153 +96,231 @@ Cordelli \cite{farinella}:
 \frac{dn}{dt} &= \beta A + \alpha x n N
 \end{align}
 
-\begin{guide}
-\begin{itemize}
-\item{Definitions of $N$ and $n$. Explain what counts as an N and what counts as an n.}
-\item{Physical meaning of each term. In other words, the reader should be able to understand what A, x, n, N, $\beta$, and $\alpha$ are.}
-\item{Parameter values from the paper (Table \ref{tab:params}). What are they using for A, x, etc.}
-\item{Derive the condition for the peak in the number of satellites. Hint: at the top of a peak the curve is flat, so $dN/dt = 0$. Set equation (\ref{eq:N}) to zero and solve for the product $nN$. Explain what this means physically.}
-\item{Assumptions and limitations of the model. Is the model completely realistic? Note the ways it simplifies things and what it doesn't account for. }
-\end{itemize}
-\end{guide}
+Equation \ref{eq:N} models the amount of large objects, such as spacecraft and inactive satellites. This is what $\frac{dN}{dt}$ is equal to, specifically N or large N \cite{farinella}. Equation \ref{eq:n} models the small fragments, or objects larger than 1cm \cite{farinella}. 
+
+Large objects and smaller fragments are the outputs wanted, but first inputs are needed. A is the object insertion rate which can be interpreted as the amount of satellites or spacecraft put into space each year. X is the collision rate between objects. Alpha is the amount of new small fragments generated per launch or collision of objects into space. Beta is similar, which is the amount of large objects generated per launch or collision. Table \ref{tab:params} contains each variable and the exact numbers used for each. All values were taken from Farinella and Cordelli's paper, which are specified in page 369 \cite{farinella}.
 
 \begin{table}[h]
 \centering
 \caption{Standard model parameters \cite{farinella}.}
 \label{tab:params}
 \begin{tabular}{clc}
-\toprules
+\toprule
 Symbol & Meaning & Value \\
 \midrule
 $N(0)$ & Large Objects & $2.0 \times 10^{3}$ \\
 $n(0)$ & small fragments & $5.0 \times 10^{4}$ \\
 $A$ & object insertion rate & 100.0 \\
-$x$ & collision rate & 3.0 \times 10^{-10}$ \\
-$\alpha$ & mass distribution & 1.0 \times 10^{4}$ \\
-$\beta$ & collision per year & 70.0 \\
+$x$ & collision rate & 3.0 $\times 10^{-10}$ \\
+$\alpha$ & new fragments per collision & 1.0 $\times 10^{4}$ \\
+$\beta$ & new objects per collision & 70.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Methods}
+When solving for N and n in equations \ref{eq:N} and \ref{eq:n} you get the following:
 
-\begin{guide}
-\begin{itemize}
-\item{The Euler update equations. Explain how Euler's method works, and how the equations turn into something we can simulate in C code.}
-\item{Derive the update equations. Hint: start from the definition of the derivative,
-\[ \frac{dN}{dt} = \lim_{\Delta t \to 0} \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
-For a small but finite $\Delta t$ the equals sign becomes approximately equal:
-\[ \frac{dN}{dt} \approx \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
-Replace $dN/dt$ with equation (\ref{eq:N}) and solve for $N(t+\Delta t)$:
-\[ N(t+\Delta t) = \ \ldots \]
-Do the same for $n$, and show how the equations from the paper are translated into this form, and then into C code.}
-\item{Program inputs, outputs, and time step. In other words, what settings does your program have, what did you set them to, and what comes out when you run it. }
-\item{Verification: the paper's Figure 2. Prove that your simulation works by reproducing the 500 year simulation from the 1991 paper \cite{farinella}.
-}
-\end{itemize}
-\end{guide}
+\begin{align}
+\label{eq:S-N}
+dN &= (A - x n N)dt \\
+\label{eq:s-n}
+dn &= (\beta A + \alpha x n N)dt
+\end{align}
 
-% Notice that LaTeX is getting the code from your file. This is how you should insert entire programs.
-\begin{tcolorbox}[breakable, title=\textbf{hello.c}]
-\lstinputlisting[language=C]{Code/farinella-cordelli-sim.c}
+These differentials were then converted into C code as seen below.
+
+\begin{tcolorbox}[breakable, title=\textbf{farinella-cordelli-sim.c}]
+\lstinputlisting[language=C,firstline=26,lastline=32]{Code/farinella-cordelli-sim.c}
 \end{tcolorbox}
 
-\begin{guide}
-Simulation program (replace {\tt hello.c}).
-\end{guide}
+At some point the curve model will each a maximum point when the derivative equals 0. The question is, what will this mean? By setting equation \ref{eq:N} equal to 0, then solving for n and N an answer can be derived.
+
+\begin{align}
+\label{eq:peak}
+0=A-xnN \longrightarrow{} A=xnN \longrightarrow \frac{A}{x} = nN
+\end{align}
+
+Referencing equation \ref{eq:peak} the result is that the number of satellites put into space divided by the collision rate equals  the number of total objects in space. So, the top of the curve essentially is saying that the objects put into space are being destroyed almost immediately by the debris already in orbit. Therefore, the objects in space around earth stabilize.
+
+\vspace{0.05in}
+\textbf{Limitations and Assumptions}
+
+\begin{itemize}
+    \item The altitudes of the debris are not taken into account
+    \item Natural orbital decay is not taken into account 
+    \item Several variables are set as constants, which does not reflect reality
+    \item Several variables are assumed to be within a certain range
+\end{itemize}
+
+To conclude, this model, developed by Farinella and Cordelli, assumes many things and is not perfectly realistic in the world. However, it is a good reference and general model for what happens to space debris over time.
+
+\section{Methods}
+In Farinella and Cordelli's paper they give two non-linear, first order, ordinary differential equations, but how can they be solved for? Euler's method can be applied to the equations to solve for the future values of the model. 
+
+By starting with the basic definition of derivatives we get:
+
+\[ \frac{dN}{dt} = \lim_{\Delta t \to 0} \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
+
+Then assuming a step size, named dt, the limit can be dropped, resulting in:
+
+\[ \frac{dN}{dt} \approx \frac{N(t+\Delta t) - N(t)}{\Delta t}. \]
+
+Then by multiplying both sides and solving for the future value based on the initial conditions, we acquire:
+
+\[N(t + \Delta t) = N(t) + \Delta t \frac{dn}{dt}\]
+This method holds for both equations \ref{eq:N} and \ref{eq:n}. Since, the differentials can be taken directly from the Farinella and Cordelli paper, they can be directly applied to C code as seen below.
+
+Utilizing a for loop method, the differentials can be run as many times as specified. The differentials dN and dn are specified to their respective formulas and then are multiplied by dt to produce the values for N and n
+
+\begin{tcolorbox}[breakable, title=\textbf{farinella-cordelli-sim.c Lines 25-33}]
+\lstinputlisting[language=C,firstline=25,lastline=33]{Code/farinella-cordelli-sim.c}
+\end{tcolorbox}
+
+Full code can be found in Appendix \ref{app:code}
+
+\vspace{0.2in}
+For the variable they were each declared using the double variable type and were set equal to the proper values, see Table \ref{tab:params}. A time step variable named dt and a variable for time set in years were also specified.
+
+\begin{tcolorbox}[breakable, title=\textbf{farinella-cordelli-sim.c Lines 11-20}]
+\lstinputlisting[language=C,firstline=11,lastline=20]{Code/farinella-cordelli-sim.c}
+\end{tcolorbox}
 
 \section{Results}
 
 \subsection{Reproducing the 1991 Results}
+After running the simulation using Farinella and Cordelli's method and collecting the data for 500 years worth of space debris and impacts, the data was plotted and can be seen in Figure \ref{fig:FC}.
 
-\begin{guide}
-Reproduction of the paper's Figure 2 and verification results. Show your plots and that they match your source paper. Check that the satellite peak in your simulation happens where your peak condition from Section \ref{sec:model} says it should.
-\end{guide}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{Figures/farinella-cordelli-sim.png}
+\caption{Farinella and Cordelli's Original Plot}
+\label{fig:FC}
+\end{figure}
+
+This graph matches the exact graph in the original paper, showing that the code and data collection process was successful. 
 
 \subsection{Testing the 1991 Prediction}
+Using the same method and program from before, it was run for 35 years to see what the current state of the space debris should be. 
 
-\begin{guide}
-\begin{itemize}
-\item{Model (1991 to 2026) vs.\ ESA 2026 data, in a table
-and a graph. In other words, run the simulation for 35 years starting with the 1991 numbers and compare it to the real 2026 numbers. }
-\item{Which ESA numbers correspond to $N$ and $n$, and why.}
-\item{Discuss whether the simulation is in agreement or disagreement with the prediction and the reasons.}
-\end{itemize}
-\end{guide}
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{Figures/35-year-sim.png}
+\caption{1991-2026 Space Debris Plot}
+\label{fig:35}
+\end{figure}
+
+Below in Figure \ref{fig:35} the simulated values show that large objects should be on the order of 5,500 and small fragments showed be close to 380,000. Comparing these to the numbers calculated by the ESA, the number of large objects are around 68,000, while small fragments come in at about $1.5 \times 10^{6}$ \cite{esa2026}. 
+
+\begin{table}[h]
+\centering
+\caption{Projected vs. Actual Space Debris \cite{esa2026}.}
+\label{tab:params}
+\begin{tabular}{clc}
+\toprule
+Simulated & Actual & Size \\
+\midrule
+5500 & 380000 & Objects $\ge 10cm$ \\
+68000 & $1.5 \times 10^{6}$ & Objects $1cm \le 10cm$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Forecast from 2026}
+Using the the same model and program structure as before, an updated forecast of space debris was made. The new program used up to date values from the ESA Annual Space Environment Report instead of the given values in the Farinella and Cordelli paper \cite{esa2026}. See Figure \ref{old-new-values} below for the exact variable changes \cite{farinella} \cite{esa2026}.
 
-\begin{guide}
-\begin{itemize}
-\item{2026 values of $N(0)$, $n(0)$, $A$, with justification.}
-\item{Run a 500 year forecast based on the real 2026 numbers.}
-\end{itemize}
-\end{guide}
+\begin{table}[h]
+\centering
+\caption{Old vs. New Values \cite{farinella} \cite{esa2026}}
+\label{old-new-values}
+\begin{tabular}{|l|c|c|}
+\hline
+Variable & Original & New \\
+\hline
+$A$ & $100.0$ & $4000.0$ \\
+\hline
+$x$ & $3.0 \times 10^{-10}$ & $3.0 \times 10^{-10}$ \\
+\hline
+$\alpha$ & $1.0 \times 10^{4}$ & $1.0 \times 10^{4}$ \\
+\hline
+$\beta$ & $70.0$ & $70.0$ \\
+\hline
+$N$ & $2.0 \times 10^{3}$ & $2.0 \times 10^{3}$ \\
+\hline
+$n$ & $5.0 \times 10^{4}$ & $1.5 \times 10^{6}$ \\
+\hline
+\end{tabular}
+\end{table}
 
-\subsection{Example (delete)}
-If you have a small part of a large program you want to talk about, put that small part next to the explanation and the full program in the appendix.
-
-\LaTeX\ even has a way to grab a range of lines from a file so you don't need to copy and paste! Check it out:
-\label{sec:snippet}
-
-Here's a program:
-
-\begin{tcolorbox}[title=\textbf{square.c (lines 9--12)}]
-\lstinputlisting[language=C,firstline=9,lastline=12]{Code/esa-sim.c}
-\end{tcolorbox}
-
-The full program is in Appendix \ref{app:code}, and the
-plot is Figure \ref{fig:square}.
+These new values did not change the overall shape and direction of the curves. However, what changed dramatically was the time scale. The amount of large objects drops off much quicker and the amount of small fragments increases linearly after about 50 years rather than the preivous 250 years. See Figure \ref{fig:esa}. 
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.95\linewidth]{Figures/esa-sim.png}
-\caption{Example plot of {\tt Data/square.dat}.}
-\label{fig:square}
+\caption{2026-2526 Space Debris Prediction}
+\label{fig:esa}
 \end{figure}
 
 \section{Proposed Solutions}
 
-\begin{guide}
+Space debris may not have been a big deal back in the 1900's or even the early 2000's, however today it is one of the biggest problems talked about in the space industry. Many solutions have been proposed and some have even been tested. Below is a completion of my ideas and solutions to the matter.
+
 \begin{itemize}
-\item{Brainstorm some ideas for reducing debris. This could be anything, as long as it's realistic.}
-\item{Invent a way to model your ideas. This could be an adjustment to one of the constants, or even adding a new term to account for a new thing you want to introduce. Explain how each idea was modeled (parameter changes, new terms,
-new variables).}
-\item{Which if any of your ideas are better than doing nothing? And which one do you consider to be the best idea? Why?}
-\item{Expand on your best idea. This one will become your recommendation.}
+    \item Global unified regulation
+    \item Space nets
+    \item Space garbage trucks or rockets
+    \item Controlled de-orbiting methods
+    \item Launch reduction of spacecraft and satellites 
+    \item Space control network
 \end{itemize}
-\end{guide}
+
+Firstly, if space debris is to be reduced, all nations and companies who are capable of putting spacecraft into orbit must mutually agree to try to mitigate debris. The United States and many others try their best to stop a continuation of space debris. However, country's like China and Russia have historically ignored warns on space debris. Each of these countries have test anti satellite technology, by destroying old satellites in orbit, which have created thousands of new debris. Eventually, these countries will have to come to the conclusion that space debris mitigation is necessary. If they don't, there own spacecraft will be unable to survive in space.
+
+This may be the best and the most unrealistic solution combined. Because the entire world agreeing on a solution is a high thing to ask. However, it is possible.
+
+The idea of space nets seems like a good option on paper, but in reality its a very hard engineering solution. Similar to how current companies are cleaning the oceans of trash, large space nets could be used to gather debris. However, a the orbiting velocities of debris there impact energy is extremely high. So the net would have to be extremely tough and resilient. As well as the solution to what to do with the debris once it is collected. This lead into the next possible solution, space garbage trucks.
+
+New and upcoming rockets such as SpaceX's Starship and Blue Origin's New Glenn, which are massive rockets, could be used to gather debris. Once launched into orbit, these rockets could be remotely or autonomously operated to gather large pieces of space debris. This would eliminate possible objects which could have the potential to generate large amounts of fragments in a potential collision.
+
+Moving on with the idea of de-orbiting junk, special craft could be attached to junk and manually push it in the atmosphere or even into an orbit to the sun. Just like the International Space Station has its orbit raised each year, a similar and opposite craft could be used to push junk to be burned up.
+
+One very obvious solution is to just lower or stop altogether the spacecraft insertion rate into space. This would solve the problem, but is extremely unrealistic. Most of humanity depends of space craft for everyday things like, GPS, internet, and scientific studies. Not to mention all of the companies making money off of space, as well as the millions of employees at those companies. So, this would solve the solution, but create even worse problems in the meantime.
+
+Finally, there is the idea of a space control system. Like the air traffic control system used for planes a similar autonomous solution could be implemented. In fact one company, SpaceX, already has a system like this for their own Starlink satellites \cite{stargaze}. The system uses star trackers to determine the location of each of it's satellites. This data is then used to stop collisions from happening. This system could be copied and modified for all objects in space. my reducing the probability of collisions.
+
+After looking at each of these possible solutions, many of them seem to be unrealistic or way to hard to implement, so there was one solution left. That one was the combination of the space control network and the active de-orbiting idea. Where all spacecraft and satellites can be linked to the system allowing for a large reduction in collisions. Then at the end of the objects life they could be de-orbited, lowering the amount of objects in orbit.
 
 \section{Global, Cultural, and Social Impact}
 
-\begin{guide}
+There have been many impacts already mentioned before, but below there is a comprehensive list of impacts.
+
 \begin{itemize}
-\item{Who depends on orbital infrastructure? If the space debris does become bad enough that it damages or destroys this infrastructure, what happens? Many people count on GPS, satellite internet, and weather satellites. Space stations could also be in danger. }
-\item{Fairness to all countries and prospects for
-international agreement. If one country makes a mess, who's responsible to clean it up? Who owns space? Are there any international agreements about use of space?}
-\item{Risk from debris falling to the ground. There is a small chance of debris not entirely burning up upon reentry.}
+    \item Internet 
+    \item GPS
+    \item Jobs
+    \item National security
+    \item Public safety
+    \item Pollution
 \end{itemize}
-\end{guide}
+
+Everyone relies on internet for work, school, entertainment, daily life, and more. Without it our world would look very very different. GPS similar to the internet would be impacted int he same way. Jobs could also be impacted by the reduction of making satellites and spacecraft. Subsequently losing people their jobs, creating more homeless, and several other problems. Without access to space it would drastically change how we spy on other countries and keep ourselves safe from enemies. More space debris would mean much more of that debris de-orbiting. That de-orbiting debris could potentially cause harm to the public and ecosystems on earth if debris falling out of the sky became a normal thing. That would lead to pollution, which is already problems on the surface of the earth. To conclude, there are many impacts on all of us here on earth, so it is not just one person's problems. Everyone should take noticed and be informed on the issue.
 
 \section{Economic Analysis}
 
-\begin{guide}
-Cost of the recommended solution vs.\ cost of doing nothing. 
-How much does a satellite cost to build and launch? What does your solution cost? Will it be cheaper to just do nothing and accept the increased odds of collisions?
-\end{guide}
+After reading all about the potential impacts on our world because of space debris, think for a second about what would be the better option. Doing nothing or trying to solve the problem? 
+
+If we were to do nothing about the issue of space debris, we would be impacted in many ways as has already been listed. However, if we tried to, at the very least, create a space object control system we could potentially solve the problem. 
+
+The cost of the solution would be much lower than if we were to let space debris keep increasing. Solve the problem when we can or allow it to get out of control? You choose for yourself.
 
 \section{Recommendation}
+The recommendation I am making here; based off of research, data driven models, and a thorough analysis of the problem, is that a space control network system is created and distributed globally.
 
-\begin{guide}
-What the client should do, why, and how confident you are.
-Explain in detail how your idea works, show why it will work, why it is the best solution over other ideas, what are the downsides, how difficult it is to do, what it will cost, how long it will take, does it require other countries to agree to the plan, etc.
-\end{guide}
+This solution would cost some man power in creating a software and tracking system. As well as including de-orbiting hardware on satellites and spacecraft. The latter is already being implemented on many satellites and small versions of a control system are already being used. All that is left would to scale these ideas up and implement them globally.
+
+By decreasing the chance of collisions the amount of debris would be actively reduced. Them when the spacecraft's life or mission was ended, it could be sent to burn up in the atmosphere. This is by no means a detailed plan, but it is a great place to start.
 
 \section{Conclusion}
 
-\begin{guide}
-Summary of findings, model limitations, future work.
-Someone should be able to skip to this section without reading the rest of the report and understand what your results are, what it does and doesn't take into account, and what to do next. 
-\end{guide}
+In conclusion, the problem that was confronted was that of space debris. How it happened, why it is a problem to us in every aspect of our life, and why we should try to solve it. The humans of earth launch objects into orbit because it helps us to have a better world, but it pollutes the orbits around earth and creates millions of fragments. It is space pollution. By using Euler's method and a differential model created by Farinella and Cordelli in 1991, the change in space debris was modeled over time. This showed a rapid increase of large debris over time then a stabilization and linear increase in smaller fragment debris. While this model was limited by its simplicity and use of several variable constants, it provide a good view of how space debris act. Comparing the modeled numbers against the current data we have, showed that the differential model was incorrect due to the rapid change of the space industry over the past years. The idea provided by this model was enough to allow for solutions to be made. The best one being a space control network paired with active de-orbiting strategies. This was the easiest and most realistic solution to stop the space debris problem from impacting us in our everyday life and the health of our planet. 
+
+Space debris is a real problem and needs to be addressed, so that humans may continue to flourish on this fragile, but precious world we live on! 
 
 \phantomsection
 \bibliographystyle{IEEEtran}
@@ -256,12 +334,27 @@ Someone should be able to skip to this section without reading the rest of the r
 \section{Program Listings}
 \label{app:code}
 
-\begin{guide}
-Full listings of long programs.
-\end{guide}
-
-\begin{tcolorbox}[breakable, title=\textbf{Code/square.c}]
+\begin{tcolorbox}[breakable, title=\textbf{Code/farinella-cordelli-sim.c}]
 \lstinputlisting[language=C]{Code/farinella-cordelli-sim.c}
 \end{tcolorbox}
 
+\begin{tcolorbox}[breakable, title=\textbf{Code/esa-sim.c}]
+\lstinputlisting[language=C]{Code/esa-sim.c}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable, title=\textbf{Code/farinella-cordelli-sim.gp}]
+\lstinputlisting[language=C]{Code/farinella-cordelli-sim.gp}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable, title=\textbf{Code/35-year-sim.gp}]
+\lstinputlisting[language=C]{Code/35-year-sim.gp}
+\end{tcolorbox}
+
+\begin{tcolorbox}[breakable, title=\textbf{Code/esa-sim.gp}]
+\lstinputlisting[language=C]{Code/esa-sim.gp}
+\end{tcolorbox}
+
+Changes may need to be made to the file paths in all the gnuplot programs if the plots are to be reproduced.
+
 \end{document}
+

@@ -1,4 +1,3 @@
-// Main Farinella and Cordelli Simulation
 // Joseph F. Mesch
 // ENR304-01
 // Started 12th December, 2026
@@ -9,15 +8,15 @@
 int main(void)
 {
 	// simulation numbers updated to ESA's 2026 findings
-	double A = 4000.0;								// insertion rate of spacecraft into orbit
-	double x = 3.0e-10;								// collision rate
-	double alpha = 1.0e4;							// mass distrubution
-	double beta = 70.0;								// number of unintentional collisions per year
-	double N = 11300.0;								// Large objects
-	double n = 1.5e6;									// small fragments
-	double dt = 0.1;									// time step
-	double years = 500.0;							// max run time in years
-	double t;													// basic variable for time
+	double A = 4000.0;
+	double x = 3.0e-10;
+	double alpha = 1.0e4;
+	double beta = 70.0;
+	double N = 11300.0;
+	double n = 1.5e6;
+	double dt = 0.1;
+	double years = 500.0;
+	double t = 0.0;
 
 	for (t = 0.0; t <= years; t += dt)
 	{

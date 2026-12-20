@@ -1,11 +1,16 @@
-set term png
+set term png 
+set output "~/Orbital-Debris-Project/Mesch-Joseph-Project/Figures/solution.png"
 
-set output "~/Orbital-Debris-Project/Mesch-Joseph-Project/Figures/mitigation.png"
-
-set title "Mitigation Simulation"
-set xlabel "Time (years)"
-set ylabel "Number of Satilites"
+set title "Test Scenario"
+set xlabel "Time"
+set ylabel "Large Objects"
+set y2label "Small Fragments"
 
 set key top left 
+set grid
+set ytics nomirror
+set y2tics
 
-plot "~/Orbital-Debris-Project/Mesch-Joseph-Project/Data/test-debris-sim.dat" using 1:2 with lines linewidth 2 title "debris impact rate"
+plot "~/Orbital-Debris-Project/Mesch-Joseph-Project/Data/test-debris-sim.dat" \
+     using 1:2 w l lw 2 lc rgb "blue" t "Large Objects" axes x1y1, \
+     "" using 1:3 w l lw 2 lc rgb "red" t "Small Fragments" axes x1y2
